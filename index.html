@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLADE — барбершоп | Демо-лендинг</title>
+  <meta name="description" content="Демо-лендинг барбершопу з онлайн-записом і заявками в Telegram.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Шапка ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#hero" class="logo">BLADE<span>.</span></a>
+      <nav class="nav" id="nav">
+        <a href="#services">Послуги</a>
+        <a href="#masters">Майстри</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#contacts">Контакти</a>
+        <a href="#booking" class="btn btn--small">Записатися</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Відкрити меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Головний екран ===== -->
+  <section class="hero" id="hero">
+    <div class="container hero__inner">
+      <p class="hero__tag">Барбершоп у центрі міста</p>
+      <h1 class="hero__title">Стрижка, після якої<br>хочеться <span>посміхатися</span></h1>
+      <p class="hero__text">Чоловічі стрижки, борода та гоління небезпечною бритвою. Запис онлайн за 30 секунд — без дзвінків.</p>
+      <div class="hero__actions">
+        <a href="#booking" class="btn">Записатися онлайн</a>
+        <a href="#services" class="btn btn--ghost">Ціни</a>
+      </div>
+      <ul class="hero__stats">
+        <li><b>8</b><span>років досвіду</span></li>
+        <li><b>4 900+</b><span>задоволених клієнтів</span></li>
+        <li><b>4.9 ★</b><span>середня оцінка</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Послуги ===== -->
+  <section class="section" id="services">
+    <div class="container">
+      <h2 class="section__title">Послуги та ціни</h2>
+      <div class="services">
+        <article class="service">
+          <div class="service__icon">✂</div>
+          <h3>Чоловіча стрижка</h3>
+          <p>Консультація, миття голови, стрижка, укладка.</p>
+          <div class="service__price">450 грн <small>· 60 хв</small></div>
+        </article>
+        <article class="service">
+          <div class="service__icon">🧔</div>
+          <h3>Моделювання бороди</h3>
+          <p>Форма, контур, гарячий рушник, догляд олією.</p>
+          <div class="service__price">350 грн <small>· 40 хв</small></div>
+        </article>
+        <article class="service service--accent">
+          <div class="service__badge">Хіт</div>
+          <div class="service__icon">⭐</div>
+          <h3>Стрижка + борода</h3>
+          <p>Повний комплекс зі знижкою — виходите як нова людина.</p>
+          <div class="service__price">700 грн <small>· 90 хв</small></div>
+        </article>
+        <article class="service">
+          <div class="service__icon">🪒</div>
+          <h3>Королівське гоління</h3>
+          <p>Небезпечна бритва, гарячі рушники, бальзам.</p>
+          <div class="service__price">400 грн <small>· 45 хв</small></div>
+        </article>
+        <article class="service">
+          <div class="service__icon">👦</div>
+          <h3>Дитяча стрижка</h3>
+          <p>Для хлопців до 12 років. Мультики в подарунок.</p>
+          <div class="service__price">300 грн <small>· 40 хв</small></div>
+        </article>
+        <article class="service">
+          <div class="service__icon">🎨</div>
+          <h3>Камуфляж сивини</h3>
+          <p>Природний відтінок без ефекту фарбування.</p>
+          <div class="service__price">350 грн <small>· 30 хв</small></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Майстри ===== -->
+  <section class="section section--dark" id="masters">
+    <div class="container">
+      <h2 class="section__title">Наші майстри</h2>
+      <div class="masters">
+        <div class="master">
+          <div class="master__photo" style="--c1:#c9a227;--c2:#6b4f12">А</div>
+          <h3>Андрій</h3>
+          <p>Топ-барбер · 8 років</p>
+        </div>
+        <div class="master">
+          <div class="master__photo" style="--c1:#8a8f98;--c2:#2d3038">М</div>
+          <h3>Максим</h3>
+          <p>Барбер · 5 років</p>
+        </div>
+        <div class="master">
+          <div class="master__photo" style="--c1:#b5653a;--c2:#4a2414">Д</div>
+          <h3>Денис</h3>
+          <p>Барбер · 3 роки</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Онлайн-запис ===== -->
+  <section class="section" id="booking">
+    <div class="container booking">
+      <div class="booking__info">
+        <h2 class="section__title section__title--left">Онлайн-запис</h2>
+        <p>Залиште заявку — адміністратор миттєво отримає її в Telegram і підтвердить запис протягом 5 хвилин.</p>
+        <ul class="booking__list">
+          <li>✓ Без дзвінків і очікування</li>
+          <li>✓ Нагадаємо про візит за 2 години</li>
+          <li>✓ Безкоштовне перенесення запису</li>
+        </ul>
+      </div>
+
+      <form class="form" id="bookingForm" novalidate>
+        <div class="form__row">
+          <label for="name">Ваше ім'я</label>
+          <input type="text" id="name" name="name" placeholder="Олександр" required>
+          <small class="form__error"></small>
+        </div>
+        <div class="form__row">
+          <label for="phone">Телефон</label>
+          <input type="tel" id="phone" name="phone" placeholder="+38 (0__) ___-__-__" required>
+          <small class="form__error"></small>
+        </div>
+        <div class="form__grid">
+          <div class="form__row">
+            <label for="service">Послуга</label>
+            <select id="service" name="service" required>
+              <option value="">Оберіть послугу</option>
+              <option>Чоловіча стрижка — 450 грн</option>
+              <option>Моделювання бороди — 350 грн</option>
+              <option>Стрижка + борода — 700 грн</option>
+              <option>Королівське гоління — 400 грн</option>
+              <option>Дитяча стрижка — 300 грн</option>
+              <option>Камуфляж сивини — 350 грн</option>
+            </select>
+            <small class="form__error"></small>
+          </div>
+          <div class="form__row">
+            <label for="master">Майстер</label>
+            <select id="master" name="master">
+              <option>Будь-який</option>
+              <option>Андрій</option>
+              <option>Максим</option>
+              <option>Денис</option>
+            </select>
+          </div>
+        </div>
+        <div class="form__grid">
+          <div class="form__row">
+            <label for="date">Дата</label>
+            <input type="date" id="date" name="date" required>
+            <small class="form__error"></small>
+          </div>
+          <div class="form__row">
+            <label for="time">Час</label>
+            <select id="time" name="time" required>
+              <option value="">Оберіть час</option>
+            </select>
+            <small class="form__error"></small>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--full" id="submitBtn">Записатися</button>
+        <p class="form__note">Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== Відгуки ===== -->
+  <section class="section section--dark" id="reviews">
+    <div class="container">
+      <h2 class="section__title">Відгуки клієнтів</h2>
+      <div class="reviews">
+        <blockquote class="review">
+          <div class="review__stars">★★★★★</div>
+          <p>Записався через сайт за хвилину, через 3 хвилини вже підтвердили. Стрижка — топ, ходжу тепер тільки сюди.</p>
+          <cite>Ігор</cite>
+        </blockquote>
+        <blockquote class="review">
+          <div class="review__stars">★★★★★</div>
+          <p>Нарешті знайшов майстра, який розуміє, що таке нормальна борода. Атмосфера та кава — окремий плюс.</p>
+          <cite>Сергій</cite>
+        </blockquote>
+        <blockquote class="review">
+          <div class="review__stars">★★★★★</div>
+          <p>Водив сина на першу стрижку — все терпляче, з мультиками. Дуже вдячний!</p>
+          <cite>Олег</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Контакти ===== -->
+  <section class="section" id="contacts">
+    <div class="container contacts">
+      <div>
+        <h2 class="section__title section__title--left">Контакти</h2>
+        <p><b>Адреса:</b> вул. Центральна, 1</p>
+        <p><b>Графік:</b> щодня 09:00 – 21:00</p>
+        <p><b>Телефон:</b> +38 (000) 000-00-00</p>
+      </div>
+      <a href="#booking" class="btn">Записатися онлайн</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© BLADE barbershop — демо-проєкт для портфоліо. Бренд і дані вигадані.</p>
+      <p>Розробка: лендинг HTML/CSS/JS + заявки в Telegram (PHP).</p>
+    </div>
+  </footer>
+
+  <!-- Повідомлення про успішну заявку -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

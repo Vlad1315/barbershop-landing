@@ -1,0 +1,193 @@
+/* ===== Базові змінні ===== */
+:root {
+  --bg: #0f0f10;
+  --bg-2: #17171a;
+  --card: #1e1e22;
+  --text: #ececec;
+  --muted: #9a9aa3;
+  --gold: #c9a227;
+  --gold-2: #e3bd45;
+  --radius: 14px;
+  --font-head: 'Oswald', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+.container { width: min(1140px, 100% - 40px); margin-inline: auto; }
+
+/* ===== Кнопки ===== */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  background: var(--gold);
+  color: #111;
+  font-weight: 600;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background .2s, transform .2s, color .2s;
+}
+.btn:hover { background: var(--gold-2); transform: translateY(-2px); }
+.btn--ghost { background: transparent; color: var(--text); border-color: #444; }
+.btn--ghost:hover { background: #222; border-color: var(--gold); }
+.btn--small { padding: 8px 18px; font-size: .9rem; }
+.btn--full { width: 100%; }
+.btn:disabled { opacity: .6; cursor: wait; transform: none; }
+
+/* ===== Шапка ===== */
+.header {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  transition: background .3s, box-shadow .3s;
+}
+.header.scrolled { background: rgba(15,15,16,.92); backdrop-filter: blur(8px); box-shadow: 0 2px 20px rgba(0,0,0,.4); }
+.header__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { font-family: var(--font-head); font-size: 1.8rem; letter-spacing: 3px; }
+.logo span { color: var(--gold); }
+.nav { display: flex; align-items: center; gap: 28px; }
+.nav a:not(.btn) { color: var(--muted); transition: color .2s; }
+.nav a:not(.btn):hover { color: var(--gold); }
+
+.burger { display: none; background: none; border: 0; cursor: pointer; width: 32px; height: 24px; position: relative; }
+.burger span { position: absolute; left: 0; width: 100%; height: 2px; background: var(--text); transition: .3s; }
+.burger span:nth-child(1) { top: 0; }
+.burger span:nth-child(2) { top: 11px; }
+.burger span:nth-child(3) { top: 22px; }
+.burger.active span:nth-child(1) { top: 11px; transform: rotate(45deg); }
+.burger.active span:nth-child(2) { opacity: 0; }
+.burger.active span:nth-child(3) { top: 11px; transform: rotate(-45deg); }
+
+/* ===== Головний екран ===== */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 0 60px;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(201,162,39,.18), transparent 55%),
+    radial-gradient(ellipse at 10% 90%, rgba(201,162,39,.08), transparent 50%),
+    linear-gradient(160deg, #141416 0%, #0b0b0c 100%);
+}
+.hero__tag { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-size: .85rem; margin-bottom: 16px; }
+.hero__title { font-family: var(--font-head); font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1.1; text-transform: uppercase; margin-bottom: 20px; }
+.hero__title span { color: var(--gold); }
+.hero__text { color: var(--muted); max-width: 520px; font-size: 1.1rem; margin-bottom: 32px; }
+.hero__actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+.hero__stats { list-style: none; display: flex; gap: 48px; flex-wrap: wrap; }
+.hero__stats b { display: block; font-family: var(--font-head); font-size: 2rem; color: var(--gold); }
+.hero__stats span { color: var(--muted); font-size: .9rem; }
+
+/* ===== Секції ===== */
+.section { padding: 96px 0; }
+.section--dark { background: var(--bg-2); }
+.section__title { font-family: var(--font-head); font-size: clamp(2rem, 4vw, 2.8rem); text-transform: uppercase; text-align: center; margin-bottom: 48px; }
+.section__title--left { text-align: left; margin-bottom: 20px; }
+
+/* ===== Послуги ===== */
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.service {
+  position: relative;
+  background: var(--card);
+  padding: 28px;
+  border-radius: var(--radius);
+  border: 1px solid #2a2a30;
+  transition: transform .25s, border-color .25s;
+}
+.service:hover { transform: translateY(-4px); border-color: var(--gold); }
+.service--accent { border-color: var(--gold); background: linear-gradient(160deg, #2a2412, var(--card) 60%); }
+.service__badge { position: absolute; top: 18px; right: 18px; background: var(--gold); color: #111; font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.service__icon { font-size: 1.8rem; margin-bottom: 12px; }
+.service h3 { font-size: 1.2rem; margin-bottom: 6px; }
+.service p { color: var(--muted); font-size: .95rem; margin-bottom: 18px; }
+.service__price { font-family: var(--font-head); font-size: 1.5rem; color: var(--gold); }
+.service__price small { font-family: var(--font-body); font-size: .85rem; color: var(--muted); }
+
+/* ===== Майстри ===== */
+.masters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; text-align: center; }
+.master__photo {
+  width: 160px; height: 160px; margin: 0 auto 16px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--font-head); font-size: 3.5rem; color: rgba(255,255,255,.9);
+  background: linear-gradient(145deg, var(--c1), var(--c2));
+  border: 3px solid #2a2a30;
+}
+.master h3 { font-size: 1.25rem; }
+.master p { color: var(--muted); }
+
+/* ===== Запис ===== */
+.booking { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+.booking__info p { color: var(--muted); margin-bottom: 20px; }
+.booking__list { list-style: none; display: grid; gap: 10px; }
+.booking__list li { color: var(--text); }
+
+.form { background: var(--card); padding: 32px; border-radius: var(--radius); border: 1px solid #2a2a30; }
+.form__row { display: flex; flex-direction: column; margin-bottom: 16px; }
+.form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form label { font-size: .9rem; color: var(--muted); margin-bottom: 6px; }
+.form input, .form select {
+  background: #121214; color: var(--text);
+  border: 1px solid #33333a; border-radius: 10px;
+  padding: 12px 14px; font-size: 1rem; font-family: inherit;
+  transition: border-color .2s;
+  color-scheme: dark;
+}
+.form input:focus, .form select:focus { outline: none; border-color: var(--gold); }
+.form__row.invalid input, .form__row.invalid select { border-color: #e5484d; }
+.form__error { color: #e5484d; font-size: .8rem; min-height: 1em; margin-top: 4px; }
+.form__note { color: var(--muted); font-size: .75rem; text-align: center; margin-top: 12px; }
+
+/* ===== Відгуки ===== */
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.review { background: var(--card); padding: 28px; border-radius: var(--radius); border: 1px solid #2a2a30; }
+.review__stars { color: var(--gold); margin-bottom: 10px; letter-spacing: 2px; }
+.review p { color: #cfcfd4; margin-bottom: 14px; }
+.review cite { font-style: normal; font-weight: 600; }
+
+/* ===== Контакти ===== */
+.contacts { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.contacts p { color: var(--muted); margin-bottom: 6px; }
+.contacts b { color: var(--text); }
+
+.footer { border-top: 1px solid #222; padding: 28px 0; text-align: center; color: var(--muted); font-size: .85rem; }
+
+/* ===== Сповіщення ===== */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 100;
+  transform: translate(-50%, 150%);
+  background: #1f2a1f; color: #d7f5d7; border: 1px solid #3a6b3a;
+  padding: 14px 22px; border-radius: 12px; max-width: calc(100% - 32px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  transition: transform .35s ease;
+}
+.toast.show { transform: translate(-50%, 0); }
+.toast.error { background: #2a1f1f; color: #f5d7d7; border-color: #6b3a3a; }
+
+/* ===== Анімація появи ===== */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ===== Адаптив ===== */
+@media (max-width: 900px) {
+  .booking { grid-template-columns: 1fr; gap: 32px; }
+}
+
+@media (max-width: 768px) {
+  .burger { display: block; z-index: 60; }
+  .nav {
+    position: fixed; inset: 0;
+    flex-direction: column; justify-content: center; gap: 32px;
+    background: rgba(15,15,16,.98);
+    font-size: 1.3rem;
+    transform: translateX(100%);
+    transition: transform .35s ease;
+  }
+  .nav.open { transform: none; }
+  .section { padding: 64px 0; }
+  .hero__stats { gap: 28px; }
+  .form { padding: 22px; }
+  .form__grid { grid-template-columns: 1fr; gap: 0; }
+  .contacts { flex-direction: column; align-items: flex-start; }
+}
